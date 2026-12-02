@@ -1,9 +1,7 @@
 package com.synervoz.switchboardsampleapp.karaokewithivs.realtime.audio
 
 import android.content.Context
-import android.os.Build
 import android.util.Log
-import androidx.annotation.RequiresApi
 import com.amazonaws.ivs.broadcast.AudioDevice
 import com.amazonaws.ivs.broadcast.AudioLocalStageStream
 import com.amazonaws.ivs.broadcast.BroadcastConfiguration
@@ -145,7 +143,6 @@ class KaraokeWithIVSRealtimeExample(val context: Context) {
         override fun stageStreamsToPublishForParticipant(stage: Stage, p: ParticipantInfo) = publishStreams
         override fun shouldPublishFromParticipant(stage: Stage, p: ParticipantInfo) = true
 
-        @RequiresApi(Build.VERSION_CODES.P)
         override fun shouldSubscribeToParticipant(stage: Stage, p: ParticipantInfo) = Stage.SubscribeType.AUDIO_ONLY
     }
 
@@ -221,21 +218,21 @@ class KaraokeWithIVSRealtimeExample(val context: Context) {
 
     fun stopStream() {
         Switchboard.callAction("recorder", "stop")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) stage?.leave()
+        stage?.leave()
     }
 
     private fun createStage() {
         val token = PreferenceManager.getGlobalStringPreference(PreferenceConstants.PUBLISHER_TOKEN)
         if (token.isBlank()) {
             DialogHelper.create(context, "Please add your publisher token in settings!")
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        } else {
             stage = Stage(context, token.trim(), stageStrategy)
         }
     }
 
     private fun joinStage() {
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) stage?.join()
+            stage?.join()
         } catch (e: BroadcastException) {
             Log.d(TAG, "joinStage error: ${e.message}")
         }
