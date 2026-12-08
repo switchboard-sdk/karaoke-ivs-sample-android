@@ -1,9 +1,7 @@
 package com.synervoz.switchboardsampleapp.karaokewithivs.client.audio
 
 import android.content.Context
-import android.os.Build
 import android.util.Log
-import androidx.annotation.RequiresApi
 import com.amazonaws.ivs.broadcast.BroadcastException
 import com.amazonaws.ivs.broadcast.BroadcastSession
 import com.amazonaws.ivs.broadcast.LocalStageStream
@@ -38,7 +36,6 @@ class KaraokeWithIVSRealtimeClientExample(val context: Context) {
             return false
         }
 
-        @RequiresApi(Build.VERSION_CODES.P)
         override fun shouldSubscribeToParticipant(
             stage: Stage,
             participantInfo: ParticipantInfo
@@ -56,9 +53,7 @@ class KaraokeWithIVSRealtimeClientExample(val context: Context) {
     }
 
     fun stopStream() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            stage?.leave()
-        }
+        stage?.leave()
         session?.stop()
     }
 
@@ -68,23 +63,19 @@ class KaraokeWithIVSRealtimeClientExample(val context: Context) {
         if (token.isBlank()) {
             DialogHelper.create(context, "Please add your client token in settings!")
         } else {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                Stage(
-                    context,
-                    token.trim(),
-                    stageStrategy
-                ).apply {
-                    stage = this
-                }
+            Stage(
+                context,
+                token.trim(),
+                stageStrategy
+            ).apply {
+                stage = this
             }
         }
     }
 
     private fun joinStage() {
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                stage?.join()
-            }
+            stage?.join()
         } catch (exception: BroadcastException) {
             Log.d(TAG, "createStage: error " + exception.message)
         }
